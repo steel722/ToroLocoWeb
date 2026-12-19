@@ -38,3 +38,4 @@ ACTUALIZACION 2026-12-19 (camiones PNG + rampas por pais):
 - Camiones generados en PNG limpio sin lineas blancas de mal corte.
 - Rampas tipicas por pais en curva suave, el camion no se hunde al pasar.
 - Carroceria subida: gomas grandes de monster truck visibles, sin tapar la boca.
+- Gravedad profesional tipo Hill Climb Racing: camion pesado, ruedas en el suelo, no flota.
