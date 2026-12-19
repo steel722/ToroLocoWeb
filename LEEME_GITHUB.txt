@@ -32,3 +32,9 @@ index.html, index.pck, index.manifest.json, index.offline.html,
 index.service.worker.js, index.144x144.png, index.180x180.png,
 index.512x512.png
 El index.wasm NO cambio, no hace falta volver a subirlo.
+
+ACTUALIZACION 2026-12-19 (camiones PNG + rampas por pais):
+- Solo cambio index.pck. Reemplazalo en el repo (archivo grande, igual que subiste los grandes antes).
+- Camiones generados en PNG limpio sin lineas blancas de mal corte.
+- Rampas tipicas por pais en curva suave, el camion no se hunde al pasar.
+- Carroceria subida: gomas grandes de monster truck visibles, sin tapar la boca.
