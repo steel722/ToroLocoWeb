@@ -20,3 +20,15 @@ NOTAS:
   un poco en cargar, despues el navegador lo guarda en cache.
 - Para actualizar el juego despues, se reemplazan estos archivos
   por los de la nueva exportacion.
+
+ACTUALIZACION v2 (2026-12-19): PANTALLA COMPLETA EN TELEFONO
+- El juego ahora llena todo el ancho en telefonos horizontales,
+  sin franjas negras a los lados.
+- Pedales, boton de fuego y relojes mas grandes.
+- Se puede anadir a la pantalla de inicio como app: abre en
+  horizontal sin la barra del navegador.
+ARCHIVOS QUE CAMBIARON (solo estos hay que reemplazar en GitHub):
+index.html, index.pck, index.manifest.json, index.offline.html,
+index.service.worker.js, index.144x144.png, index.180x180.png,
+index.512x512.png
+El index.wasm NO cambio, no hace falta volver a subirlo.
