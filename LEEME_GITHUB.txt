@@ -1,0 +1,22 @@
+TORO LOCO - VERSION WEB PARA GITHUB PAGES
+Pinadeveloper
+
+ESTO ES EL JUEGO EXPORTADO DE GODOT PARA JUGAR EN EL NAVEGADOR,
+SIN DESCARGAR. LA INTRO YA VA SIN VOZ.
+
+PASOS PARA PUBLICARLO EN TU GITHUB:
+1. En GitHub crea un repositorio nuevo, publico, llamado: toro-loco
+2. Descomprime este zip y sube TODOS los archivos a la raiz del
+   repositorio (Add file > Upload files, arrastras todo).
+   El index.html tiene que quedar en la raiz, no dentro de una carpeta.
+3. En el repositorio ve a Settings > Pages.
+4. En "Build and deployment" elige: Deploy from a branch.
+   Branch: main, carpeta: / (root). Dale Save.
+5. Espera 1 o 2 minutos. Tu juego queda en:
+   https://TU-USUARIO.github.io/toro-loco/
+
+NOTAS:
+- Pesa 72 MB en total; la primera vez que alguien entra tarda
+  un poco en cargar, despues el navegador lo guarda en cache.
+- Para actualizar el juego despues, se reemplazan estos archivos
+  por los de la nueva exportacion.
