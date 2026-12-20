@@ -48,3 +48,7 @@ ACTUALIZACION 2026-12-19 (camiones PNG + rampas por pais):
 - Aviso de girar el telefono en vertical. Polvo mas arriba.
 - Paneles con fondo oscuro, sello EN USO movido, HUD con sombra legible.
 - Al pasar la bandera el juego se detiene: nada se mueve detras de la pinata.
+- Arco de meta, pinata nueva con icono de premio, boton de pausa con reiniciar/menu, sombra del camion, movilidad mas suave tipo HCR.
+- Loop circular por pais, mapas mas largos, volteretas con mas giro, interfaces pro y menu de fallo nuevo.
+- Meta nueva PNG plano 2D, loop mas cerca (38% del nivel), botones del panel de fallo corregidos.
+- Capas reorganizadas: matas/palmeras/arboles detras de la tierra, meta mas pequena y bien puesta. QA nivel completo OK.
