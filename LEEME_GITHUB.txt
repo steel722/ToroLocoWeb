@@ -39,3 +39,9 @@ ACTUALIZACION 2026-12-19 (camiones PNG + rampas por pais):
 - Rampas tipicas por pais en curva suave, el camion no se hunde al pasar.
 - Carroceria subida: gomas grandes de monster truck visibles, sin tapar la boca.
 - Gravedad profesional tipo Hill Climb Racing: camion pesado, ruedas en el suelo, no flota.
+- Fisica realista tipo Hill Climb Racing: suspension suave, traccion en cuestas, curva de torque, resistencia del aire.
+- Sin freno de mano: si sueltas el gas en una pendiente, el camion rueda para atras por gravedad.
+- Pinata de toro en la meta: tocala 3 veces y explota en confeti con premio.
+- Mejoras 4+5: lineas de viento, marcas de goma, luz y clima por pais (nieve, petalos, arena, hojas). Pedales mas grandes y al medio, boton de fuego segun camion.
+- Quitados los carros oxidados del camino.
+- Carros oxidados quitados, polvo detras de las ruedas, gomas nuevas PNG limpias sin linea blanca.
