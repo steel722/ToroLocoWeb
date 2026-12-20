@@ -45,3 +45,6 @@ ACTUALIZACION 2026-12-19 (camiones PNG + rampas por pais):
 - Mejoras 4+5: lineas de viento, marcas de goma, luz y clima por pais (nieve, petalos, arena, hojas). Pedales mas grandes y al medio, boton de fuego segun camion.
 - Quitados los carros oxidados del camino.
 - Carros oxidados quitados, polvo detras de las ruedas, gomas nuevas PNG limpias sin linea blanca.
+- Aviso de girar el telefono en vertical. Polvo mas arriba.
+- Paneles con fondo oscuro, sello EN USO movido, HUD con sombra legible.
+- Al pasar la bandera el juego se detiene: nada se mueve detras de la pinata.
