@@ -75,7 +75,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2026-12-28-suspension-3';
+    const VERSION = '2026-12-28-suspension-4';
     const $ = id => document.getElementById(id);
     const overlay = $('status'), canvas = $('canvas'), progress = $('progress');
     const sw = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
@@ -191,7 +191,7 @@
         }
         // Exportación original sin hilos; no necesita COOP/COEP ni recargas automáticas.
         const engine = new Engine({args:[], canvas, canvasResizePolicy:2, emscriptenPoolSize:8, executable:'index', experimentalVK:false,
-          fileSizes:{'index.pck':54966400,'index.wasm':39514754}, focusCanvas:true, gdextensionLibs:[], godotPoolSize:4, serviceWorker:'',
+          fileSizes:{'index.pck':54966704,'index.wasm':39514754}, focusCanvas:true, gdextensionLibs:[], godotPoolSize:4, serviceWorker:'',
           onExit: code => fail('El juego se ha cerrado. Puedes volver a iniciarlo.', 'Código de salida: ' + code, 'Juego cerrado')});
         await engine.startGame({onProgress});
         if (state !== 'loading') return;

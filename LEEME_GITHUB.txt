@@ -63,3 +63,8 @@ V3 - SUSPENSION VISUAL Y CARROCERIAS
 - No se cambian dimensiones de texturas ni parametros de fisica de V2.
 - Parche experimental: integridad del PCK comprobada; requiere prueba de arranque y conduccion.
 Se elevo la carroceria visual 20 unidades y se ajustaron las posiciones de fuego y bandera. No se modificaron las colisiones. Chromium de pruebas impidio la navegacion (ERR_BLOCKED_BY_ADMINISTRATOR). Se verificaron 256 hashes y se pudieron leer los nueve scripts tokenizados; no se verifico la ejecucion del motor.
+
+V4 - RUEDAS ANCLADAS AL CHASIS
+- Ejes locales fijos X=-114/112; recorrido visual Y=38..96; extension en el aire hacia Y=92.
+- Rayos fuera del recorrido no generan fuerzas, y los muelles no atraen el camion hacia el terreno.
+- Conserva la V3 grafica y todos los demas recursos. Pruebas de limites matematicos e integridad correctas. Falta validar conduccion en Godot/navegador.
