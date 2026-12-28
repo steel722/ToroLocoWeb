@@ -1,56 +1,52 @@
-TORO LOCO - VERSION WEB PARA GITHUB PAGES
-Pinadeveloper
+TORO LOCO - ASTROMONSTERTRUCK | Pinadeveloper
+EDICIÓN WEB REVISADA - 28/12/2026
 
-ESTO ES EL JUEGO EXPORTADO DE GODOT PARA JUGAR EN EL NAVEGADOR,
-SIN DESCARGAR. LA INTRO YA VA SIN VOZ.
+INSTALACIÓN EN GITHUB PAGES
+1. Guarda una copia de la versión actual del repositorio ToroLocoWeb.
+2. Descomprime el ZIP y reemplaza los archivos de la raíz del repositorio.
+   Conserva .nojekyll. No subas el ZIP como sustituto de los archivos.
+3. En Settings > Pages, conserva la rama y carpeta de publicación actuales
+   (por ejemplo main, / root).
+4. Tras finalizar el despliegue, visita:
+   https://steel722.github.io/ToroLocoWeb/
+5. Si un navegador muestra la versión antigua, vuelve a abrir la página
+   después de que se actualice el service worker. La nueva pantalla permite
+   reparar la caché de descarga sin borrar IndexedDB ni localStorage.
 
-PASOS PARA PUBLICARLO EN TU GITHUB:
-1. En GitHub crea un repositorio nuevo, publico, llamado: toro-loco
-2. Descomprime este zip y sube TODOS los archivos a la raiz del
-   repositorio (Add file > Upload files, arrastras todo).
-   El index.html tiene que quedar en la raiz, no dentro de una carpeta.
-3. En el repositorio ve a Settings > Pages.
-4. En "Build and deployment" elige: Deploy from a branch.
-   Branch: main, carpeta: / (root). Dale Save.
-5. Espera 1 o 2 minutos. Tu juego queda en:
-   https://TU-USUARIO.github.io/toro-loco/
+ARCHIVOS MODIFICADOS EN ESTA REVISIÓN
+- index.html: pantalla de carga con imagen original, porcentaje y tamaño,
+  avisos de conexión lenta, recuperación manual, diagnóstico en español,
+  botón de pantalla completa cuando el navegador lo admite y gestión de
+  pérdida de contexto gráfico/salida del motor. Sin recargas automáticas.
+- index.service.worker.js: caché por ámbito y versión, navegación con
+  prioridad a la red, recursos cacheados por versión, sin cachear HTTP 404/500,
+  página offline si faltan recursos, manejo de errores de almacenamiento.
+- index.offline.html: pantalla de recuperación en español.
+- index.manifest.json: identificación, ámbito, idioma y colores de la PWA.
+- LEEME_GITHUB.txt: instrucciones y alcance actualizados.
 
-NOTAS:
-- Pesa 72 MB en total; la primera vez que alguien entra tarda
-  un poco en cargar, despues el navegador lo guarda en cache.
-- Para actualizar el juego despues, se reemplazan estos archivos
-  por los de la nueva exportacion.
+PESO Y COMPATIBILIDAD
+La exportación contiene ~96 MB sin comprimir (incluye 55,7 MB de PCK y
+39,5 MB de WASM). La descarga real depende de la compresión del servidor.
+El motor necesita WebGL 2 y HTTPS. La carga inicial completa sigue siendo
+necesaria; las siguientes visitas pueden reutilizar recursos de caché si el
+navegador dispone de espacio y conserva los archivos.
 
-ACTUALIZACION v2 (2026-12-19): PANTALLA COMPLETA EN TELEFONO
-- El juego ahora llena todo el ancho en telefonos horizontales,
-  sin franjas negras a los lados.
-- Pedales, boton de fuego y relojes mas grandes.
-- Se puede anadir a la pantalla de inicio como app: abre en
-  horizontal sin la barra del navegador.
-ARCHIVOS QUE CAMBIARON (solo estos hay que reemplazar en GitHub):
-index.html, index.pck, index.manifest.json, index.offline.html,
-index.service.worker.js, index.144x144.png, index.180x180.png,
-index.512x512.png
-El index.wasm NO cambio, no hace falta volver a subirlo.
+ALCANCE Y LIMITACIONES
+index.pck, index.wasm, index.js, worklets, iconos y demás recursos originales
+se conservan byte por byte. No se han modificado suspensión, tracción,
+colisiones, gráficos internos, HUD, vehículos, terrenos, acrobacias ni otros
+scripts compilados. Para hacerlo de forma segura se requiere el proyecto
+editable de Godot (project.godot, scripts .gd, escenas .tscn y recursos).
+La comprobación de sintaxis JS y las pruebas simuladas de la lógica de caché
+son correctas; no equivalen a una prueba real de conducción. El navegador
+automatizado disponible bloqueó el acceso al servidor local. Verificar el
+arranque, conducción, audio, botones táctiles, giro de pantalla y caché real
+en Chrome/Firefox/Safari y en teléfonos después de publicar.
 
-ACTUALIZACION 2026-12-19 (camiones PNG + rampas por pais):
-- Solo cambio index.pck. Reemplazalo en el repo (archivo grande, igual que subiste los grandes antes).
-- Camiones generados en PNG limpio sin lineas blancas de mal corte.
-- Rampas tipicas por pais en curva suave, el camion no se hunde al pasar.
-- Carroceria subida: gomas grandes de monster truck visibles, sin tapar la boca.
-- Gravedad profesional tipo Hill Climb Racing: camion pesado, ruedas en el suelo, no flota.
-- Fisica realista tipo Hill Climb Racing: suspension suave, traccion en cuestas, curva de torque, resistencia del aire.
-- Sin freno de mano: si sueltas el gas en una pendiente, el camion rueda para atras por gravedad.
-- Pinata de toro en la meta: tocala 3 veces y explota en confeti con premio.
-- Mejoras 4+5: lineas de viento, marcas de goma, luz y clima por pais (nieve, petalos, arena, hojas). Pedales mas grandes y al medio, boton de fuego segun camion.
-- Quitados los carros oxidados del camino.
-- Carros oxidados quitados, polvo detras de las ruedas, gomas nuevas PNG limpias sin linea blanca.
-- Aviso de girar el telefono en vertical. Polvo mas arriba.
-- Paneles con fondo oscuro, sello EN USO movido, HUD con sombra legible.
-- Al pasar la bandera el juego se detiene: nada se mueve detras de la pinata.
-- Arco de meta, pinata nueva con icono de premio, boton de pausa con reiniciar/menu, sombra del camion, movilidad mas suave tipo HCR.
-- Loop circular por pais, mapas mas largos, volteretas con mas giro, interfaces pro y menu de fallo nuevo.
-- Meta nueva PNG plano 2D, loop mas cerca (38% del nivel), botones del panel de fallo corregidos.
-- Capas reorganizadas: matas/palmeras/arboles detras de la tierra, meta mas pequena y bien puesta. QA nivel completo OK.
-- Suspension mas firme anti-hundimiento, salto mas suave, meta baja al suelo, pinata/gema/moneda PNG nuevos generados.
-- Paneles ya no se mezclan, rueda no se hunde visualmente. QA natural hasta meta OK.
+FUTURAS EXPORTACIONES
+Al reemplazar recursos del motor, conservar el conjunto completo de la misma
+exportación. Actualizar VERSION tanto en index.html como en el service worker,
+y actualizar fileSizes con los tamaños exactos de los nuevos binarios.
+No mezclar versiones del PCK y WASM. No borrar datos de partidas para reparar
+la caché. La nueva capa web no altera el contenido original del juego.

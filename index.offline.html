@@ -1,41 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>You are offline</title>
-		<style>
-html {
-	background-color: #000000;
-	color: #ffffff;
-}
-
-body {
-	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	margin: 2rem;
-}
-
-p {
-	margin-block: 1rem;
-}
-
-button {
-	display: block;
-	padding: 1rem 2rem;
-	margin: 3rem auto 0;
-}
-		</style>
-	</head>
-	<body>
-		<h1>You are offline</h1>
-		<p>This application requires an Internet connection to run for the first time.</p>
-		<p>Press the button below to try reloading:</p>
-		<button type="button">Reload</button>
-		<script>
-document.querySelector('button').addEventListener('click', () => {
-	window.location.reload();
-});
-		</script>
-	</body>
-</html>
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#191615"><title>Toro Loco · Sin conexión</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#191615;color:#fff;font-family:system-ui,sans-serif}main{max-width:430px;border:1px solid #56443c;border-radius:18px;padding:26px;background:#241c19}img{width:110px;border-radius:12px}h1{font-size:1.8rem;margin:.6em 0}p{line-height:1.5;color:#d1c3bd}button{background:#c32d24;border:1px solid #f06550;color:white;font:700 1rem system-ui;padding:12px 22px;border-radius:8px;cursor:pointer}button:focus-visible{outline:3px solid #ffae84}</style></head>
+<body><main><img src="index.icon.png" width="110" height="110" alt="Toro Loco"><h1>Sin conexión</h1><p>Los recursos de Toro Loco aún no están descargados por completo. Conéctate a Internet y vuelve a intentarlo.</p><button type="button" id="retry">Reintentar</button><noscript><p>Activa JavaScript y recarga la página.</p></noscript></main><script>document.getElementById('retry').addEventListener('click',()=>location.reload());</script></body></html>

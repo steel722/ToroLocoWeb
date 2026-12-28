@@ -1,221 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Toro Loco - Astromonstertruck</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #000000;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<link rel="manifest" href="index.manifest.json">
-
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":55745392,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141211">
+  <meta name="description" content="Toro Loco – Astromonstertruck, un juego de monster trucks de Pinadeveloper.">
+  <title>Toro Loco - Astromonstertruck</title>
+  <link rel="icon" type="image/png" href="index.icon.png">
+  <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+  <link rel="manifest" href="index.manifest.json">
+  <style>
+    :root { color-scheme:dark; font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; padding:0; width:100%; height:100%; background:#141211; color:#fff; overflow:hidden; }
+    #canvas { display:block; margin:0; padding:0; border:0; outline:none; touch-action:none; }
+    #status { position:fixed; inset:0; z-index:2; display:grid; place-items:center; overflow:auto;
+      padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+      background:radial-gradient(ellipse at 50% 0%,#492019 0%,#1d1715 45%,#0e0d0d 100%); }
+    #status[hidden], [hidden] { display:none !important; }
+    .panel { width:min(100%,540px); padding:clamp(18px,4vw,32px); border:1px solid #463b36; border-radius:20px; background:#191615; box-shadow:0 20px 70px #0008; }
+    .brand { display:flex; align-items:center; gap:12px; color:#f0bba4; font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .brand:before { content:""; width:28px; height:5px; background:#f04a32; transform:skew(-25deg); }
+    .hero { display:flex; align-items:center; gap:16px; margin:12px 0 18px; }
+    .truck { width:clamp(82px,24vw,150px); height:auto; border-radius:12px; }
+    h1 { margin:0; font-size:clamp(1.8rem,6vw,3.2rem); font-weight:950; letter-spacing:-.06em; line-height:.95; font-style:italic; }
+    .subtitle { margin:6px 0 0; color:#bdb0aa; font-size:.82rem; letter-spacing:.08em; font-weight:700; }
+    .line { display:flex; gap:10px; justify-content:space-between; align-items:baseline; margin-bottom:8px; font-weight:700; font-size:.91rem; }
+    #percent { color:#ff765b; font-variant-numeric:tabular-nums; }
+    progress { appearance:none; width:100%; height:12px; border:0; border-radius:8px; overflow:hidden; background:#3a302e; }
+    progress::-webkit-progress-bar { background:#3a302e; border-radius:8px; }
+    progress::-webkit-progress-value { background:linear-gradient(90deg,#d82922,#ff8a42); border-radius:8px; }
+    progress::-moz-progress-bar { background:linear-gradient(90deg,#d82922,#ff8a42); border-radius:8px; }
+    progress:not([value]) { background:repeating-linear-gradient(120deg,#452b26 0 14px,#a93628 14px 27px); }
+    .muted { color:#c5b8b1; font-size:.83rem; line-height:1.5; margin:9px 0; }
+    #error-title { color:#ff8f76; font-size:1.15rem; margin:0 0 8px; }
+    #error-message { white-space:pre-line; overflow-wrap:anywhere; line-height:1.5; }
+    #technical { font-size:.75rem; color:#c5b8b1; overflow-wrap:anywhere; white-space:pre-wrap; max-height:110px; overflow:auto; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    button { font:inherit; font-size:.82rem; font-weight:700; color:#fff; background:#302724; border:1px solid #645047; border-radius:8px; min-height:44px; padding:8px 14px; cursor:pointer; }
+    button.primary { background:#c32d24; border-color:#f06550; }
+    button:focus-visible { outline:3px solid #ffae84; outline-offset:3px; }
+    button:disabled { opacity:.55; cursor:wait; }
+    .footer { margin-top:14px; padding-top:10px; border-top:1px solid #463b36; font-size:.68rem; color:#a99b94; letter-spacing:.08em; }
+    @media (max-height:450px) and (orientation:landscape) { .panel { padding:12px 18px; } .hero { margin:5px 0 8px; } .truck { width:74px; } h1 { font-size:2rem; } .footer { margin-top:6px; padding-top:6px; } .actions { margin-top:8px; } .muted { margin:5px 0; } }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Juego Toro Loco">Tu navegador no admite el lienzo del juego.</canvas>
+  <div id="status">
+    <main class="panel" aria-label="Inicio del juego">
+      <div class="brand">Pinadeveloper / Racing</div>
+      <div class="hero"><img class="truck" src="index.icon.png" width="150" height="150" alt="Camión Toro Loco"><div><h1>TORO LOCO</h1><p class="subtitle">ASTROMONSTERTRUCK</p></div></div>
+      <section id="loading">
+        <div class="line"><span id="phase" role="status" aria-live="polite">Preparando el motor…</span><span id="percent" aria-hidden="true">—</span></div>
+        <progress id="progress" max="100" aria-label="Descarga del juego"></progress>
+        <p id="transfer" class="muted">La primera descarga requiere aproximadamente 95 MB de recursos antes de la compresión de red.</p>
+        <p id="hint" class="muted" role="status" aria-live="polite">En el teléfono, gira la pantalla para conducir en horizontal.</p>
+      </section>
+      <section id="failure" hidden role="alert">
+        <h2 id="error-title">No se pudo iniciar el juego</h2>
+        <p id="error-message"></p>
+        <details id="error-details" hidden><summary>Detalles técnicos</summary><pre id="technical"></pre></details>
+      </section>
+      <noscript><p>Activa JavaScript en el navegador para jugar.</p></noscript>
+      <div class="actions">
+        <button type="button" id="retry" class="primary" hidden>Reintentar</button>
+        <button type="button" id="repair" hidden>Reparar caché y reintentar</button>
+        <button type="button" id="fullscreen" hidden>Pantalla completa</button>
+      </div>
+      <p id="action-message" class="muted" role="status" hidden></p>
+      <div class="footer">EDICIÓN WEB · COMPATIBLE CON MÓVIL Y PC</div>
+    </main>
+  </div>
+  <script>
+  (() => {
+    'use strict';
+    const VERSION = '2026-12-28-webfix-1';
+    const $ = id => document.getElementById(id);
+    const overlay = $('status'), canvas = $('canvas'), progress = $('progress');
+    const sw = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
+    const scope = new URL('./', location.href).href;
+    const prefix = 'toroloco-web:' + scope + ':';
+    let state = 'loading', lastActivity = Date.now(), maxPercent = 0, timer;
+    let repairing = false;
+    const messages = {
+      'WebGL2': 'WebGL 2 no está disponible. Activa la aceleración gráfica o prueba un navegador actualizado.',
+      'Fetch': 'Actualiza el navegador: no admite la descarga de recursos necesaria.',
+      'Secure Context': 'Abre el juego por HTTPS o mediante un servidor local (no desde el archivo HTML).'
+    };
+    const diagnostic = err => err instanceof Error ? err.message : String(err || 'Error desconocido');
+    function fail(message, error, title = 'No se pudo iniciar el juego') {
+      if (state === 'failed') return;
+      state = 'failed'; clearInterval(timer);
+      overlay.hidden = false; $('loading').hidden = true; $('failure').hidden = false;
+      $('error-title').textContent = title; $('error-message').textContent = message;
+      $('technical').textContent = error ? diagnostic(error) : '';
+      $('error-details').hidden = !error;
+      $('retry').hidden = false; $('repair').hidden = !('caches' in window);
+      if (error) console.error('[Toro Loco]', error);
+    }
+    function activity() { lastActivity = Date.now(); $('retry').hidden = true; $('repair').hidden = true; if (navigator.onLine) $('hint').textContent = 'En el teléfono, gira la pantalla para conducir en horizontal.'; }
+    function phase(text) { if ($('phase').textContent !== text) $('phase').textContent = text; }
+    function onProgress(current, total) {
+      if (state !== 'loading') return;
+      activity();
+      if (Number.isFinite(current) && Number.isFinite(total) && total > 0) {
+        maxPercent = Math.max(maxPercent, Math.min(100, Math.floor(current / total * 100)));
+        progress.value = maxPercent; $('percent').textContent = maxPercent + '%';
+        $('transfer').textContent = (current / 1e6).toFixed(1) + ' / ' + (total / 1e6).toFixed(1) + ' MB';
+        phase(maxPercent === 100 ? 'Iniciando el motor gráfico…' : 'Descargando recursos…');
+      } else { phase('Descargando recursos…'); }
+    }
+    async function prepareWorker() {
+      if (!sw || !window.isSecureContext) return;
+      // La PWA es opcional; no debe impedir que arranque el motor.
+      let listener;
+      try {
+        const control = new Promise(resolve => {
+          listener = () => resolve(); sw.addEventListener('controllerchange', listener);
+        });
+        await Promise.race([(async () => {
+          const registration = await sw.register('index.service.worker.js', {scope:'./', updateViaCache:'none'});
+          if (!sw.controller || registration.installing || registration.waiting) await control;
+        })(), new Promise(resolve => setTimeout(resolve, 2500))]);
+      } catch (error) { console.warn('[Toro Loco] Caché opcional no disponible:', error); }
+      finally { if (listener) sw.removeEventListener('controllerchange', listener); }
+    }
+    function loadEngine() {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'index.js?v=' + VERSION;
+        script.onload = resolve; script.onerror = () => reject(new Error('No se pudo descargar index.js'));
+        document.head.appendChild(script);
+      });
+    }
+    $('retry').addEventListener('click', () => location.reload());
+    $('repair').addEventListener('click', async () => {
+      if (repairing) return; repairing = true;
+      $('repair').disabled = true; $('retry').disabled = true;
+      $('action-message').hidden = false; $('action-message').textContent = 'Eliminando únicamente la caché de descarga de Toro Loco…';
+      try {
+        // No se toca IndexedDB, localStorage ni las partidas guardadas.
+        const names = await caches.keys();
+        await Promise.all(names.filter(name => name.startsWith(prefix)).map(name => caches.delete(name)));
+        const legacy = 'Toro Loco - Astr-sw-cache-1798438561|7741394';
+        if (names.includes(legacy)) {
+          const entries = await (await caches.open(legacy)).keys();
+          if (entries.length && entries.every(entry => entry.url.startsWith(scope))) await caches.delete(legacy);
+        }
+        location.reload();
+      } catch (error) {
+        $('action-message').textContent = 'No se pudo limpiar la caché. Prueba con Reintentar o revisa los permisos del navegador.';
+        $('repair').disabled = false; $('retry').disabled = false; repairing = false;
+        console.warn(error);
+      }
+    });
+    if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      $('fullscreen').hidden = false;
+      $('fullscreen').addEventListener('click', async () => {
+        try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+        catch { $('action-message').hidden = false; $('action-message').textContent = 'Este navegador no permite pantalla completa en este momento.'; }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        $('fullscreen').textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
+      });
+    }
+    timer = setInterval(() => {
+      if (state === 'loading' && Date.now() - lastActivity > 25000) {
+        $('hint').textContent = 'La carga está tardando más de lo habitual. Puedes seguir esperando o reintentar.';
+        $('retry').hidden = false; $('repair').hidden = !('caches' in window);
+      }
+    }, 1000);
+    window.addEventListener('offline', () => { if (state === 'loading') $('hint').textContent = 'Sin conexión. Si los recursos están guardados, el juego puede continuar cargando.'; });
+    window.addEventListener('online', () => { if (state === 'loading') $('hint').textContent = 'Conexión recuperada. Si la carga no continúa, reintenta.'; });
+    window.addEventListener('unhandledrejection', event => {
+      if (state === 'loading') fail('Se interrumpió la preparación del juego. Revisa tu conexión y vuelve a intentarlo.', event.reason);
+    });
+    canvas.addEventListener('webglcontextlost', () => {
+      fail('El navegador perdió el acceso a la tarjeta gráfica. Cierra otras pestañas y vuelve a iniciar el juego.', null, 'Se perdió el contexto gráfico');
+    });
+    if (location.protocol === 'file:') { fail(messages['Secure Context']); return; }
+    (async () => {
+      try {
+        await prepareWorker(); await loadEngine();
+        if (typeof Engine !== 'function') throw new Error('Motor Godot no disponible');
+        const missing = Engine.getMissingFeatures({threads:false});
+        if (missing.length) {
+          fail(missing.map(item => messages[item.split(' - ')[0]] || 'El navegador no admite una función necesaria para ejecutar el juego.').join('\n'), missing.join('\n'));
+          return;
+        }
+        // Exportación original sin hilos; no necesita COOP/COEP ni recargas automáticas.
+        const engine = new Engine({args:[], canvas, canvasResizePolicy:2, emscriptenPoolSize:8, executable:'index', experimentalVK:false,
+          fileSizes:{'index.pck':55745392,'index.wasm':39514754}, focusCanvas:true, gdextensionLibs:[], godotPoolSize:4, serviceWorker:'',
+          onExit: code => fail('El juego se ha cerrado. Puedes volver a iniciarlo.', 'Código de salida: ' + code, 'Juego cerrado')});
+        await engine.startGame({onProgress});
+        if (state !== 'loading') return;
+        state = 'running'; clearInterval(timer); overlay.hidden = true; canvas.focus({preventScroll:true});
+      } catch (error) {
+        fail('Comprueba la conexión y que todos los archivos estén publicados. Si el problema continúa, repara la caché y vuelve a intentarlo.', error);
+      }
+    })();
+  })();
+  </script>
+</body>
 </html>
-
