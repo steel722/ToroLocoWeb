@@ -1,6 +1,6 @@
 /* Toro Loco / Pinadeveloper. Caché de lanzamiento web. */
 'use strict';
-const VERSION = '2026-12-28-gameplay-2';
+const VERSION = '2026-12-28-suspension-3';
 const SCOPE = self.registration.scope;
 const PREFIX = 'toroloco-web:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;

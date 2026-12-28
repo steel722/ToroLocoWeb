@@ -56,3 +56,10 @@ pedales existentes se mejoraron sin reemplazar sus diseños originales.
 Prueba antes de sustituir tu versión estable: menú, tres vehículos, aceleración,
 freno, rampas, loop con teclado/táctil, aterrizajes, guardado, audio y móviles.
 Conserva ToroLoco_Web_Corregido.zip como versión de respaldo.
+
+V3 - SUSPENSION VISUAL Y CARROCERIAS
+- Tres carrocerias limpiadas y tres vistas de menu recompuestas; dientes de Toro opacos.
+- Brazos antiguos ocultos; amortiguadores, muelles, chasis y brazos dibujados segun la posicion de cada rueda.
+- No se cambian dimensiones de texturas ni parametros de fisica de V2.
+- Parche experimental: integridad del PCK comprobada; requiere prueba de arranque y conduccion.
+Se elevo la carroceria visual 20 unidades y se ajustaron las posiciones de fuego y bandera. No se modificaron las colisiones. Chromium de pruebas impidio la navegacion (ERR_BLOCKED_BY_ADMINISTRATOR). Se verificaron 256 hashes y se pudieron leer los nueve scripts tokenizados; no se verifico la ejecucion del motor.
