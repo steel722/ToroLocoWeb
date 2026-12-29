@@ -1,70 +1,56 @@
-TORO LOCO - ASTROMONSTERTRUCK | Pinadeveloper
-EDICIÓN EXPERIMENTAL DE JUGABILIDAD Y WEB - 28/12/2026
+TORO LOCO - VERSION WEB PARA GITHUB PAGES
+Pinadeveloper
 
-INSTALACIÓN EN GITHUB PAGES
-1. Guarda una copia de la versión actual del repositorio ToroLocoWeb.
-2. Descomprime el ZIP y reemplaza los archivos de la raíz del repositorio.
-   Conserva .nojekyll. No subas el ZIP como sustituto de los archivos.
-3. En Settings > Pages, conserva la rama y carpeta de publicación actuales
-   (por ejemplo main, / root).
-4. Tras finalizar el despliegue, visita:
-   https://steel722.github.io/ToroLocoWeb/
-5. Si un navegador muestra la versión antigua, vuelve a abrir la página
-   después de que se actualice el service worker. La nueva pantalla permite
-   reparar la caché de descarga sin borrar IndexedDB ni localStorage.
+ESTO ES EL JUEGO EXPORTADO DE GODOT PARA JUGAR EN EL NAVEGADOR,
+SIN DESCARGAR. LA INTRO YA VA SIN VOZ.
 
-ARCHIVOS MODIFICADOS EN ESTA REVISIÓN
-- index.html: pantalla de carga con imagen original, porcentaje y tamaño,
-  avisos de conexión lenta, recuperación manual, diagnóstico en español,
-  botón de pantalla completa cuando el navegador lo admite y gestión de
-  pérdida de contexto gráfico/salida del motor. Sin recargas automáticas.
-- index.service.worker.js: caché por ámbito y versión, navegación con
-  prioridad a la red, recursos cacheados por versión, sin cachear HTTP 404/500,
-  página offline si faltan recursos, manejo de errores de almacenamiento.
-- index.offline.html: pantalla de recuperación en español.
-- index.manifest.json: identificación, ámbito, idioma y colores de la PWA.
-- LEEME_GITHUB.txt: instrucciones y alcance actualizados.
+PASOS PARA PUBLICARLO EN TU GITHUB:
+1. En GitHub crea un repositorio nuevo, publico, llamado: toro-loco
+2. Descomprime este zip y sube TODOS los archivos a la raiz del
+   repositorio (Add file > Upload files, arrastras todo).
+   El index.html tiene que quedar en la raiz, no dentro de una carpeta.
+3. En el repositorio ve a Settings > Pages.
+4. En "Build and deployment" elige: Deploy from a branch.
+   Branch: main, carpeta: / (root). Dale Save.
+5. Espera 1 o 2 minutos. Tu juego queda en:
+   https://TU-USUARIO.github.io/toro-loco/
 
-PESO Y COMPATIBILIDAD
-La exportación contiene ~96 MB sin comprimir (incluye 55,7 MB de PCK y
-39,5 MB de WASM). La descarga real depende de la compresión del servidor.
-El motor necesita WebGL 2 y HTTPS. La carga inicial completa sigue siendo
-necesaria; las siguientes visitas pueden reutilizar recursos de caché si el
-navegador dispone de espacio y conserva los archivos.
+NOTAS:
+- Pesa 72 MB en total; la primera vez que alguien entra tarda
+  un poco en cargar, despues el navegador lo guarda en cache.
+- Para actualizar el juego despues, se reemplazan estos archivos
+  por los de la nueva exportacion.
 
-MEJORAS INTERNAS EXPERIMENTALES
-Se recuperó la estructura de los nueve scripts GDScript tokenizados (versión 101).
-Se modificaron cuatro scripts dentro de index.pck, sin sustituir el motor ni las escenas.
-- camion.gdc: perfil de Tiburón Loco, amortiguación, aceleración progresiva,
-  fuerza según el eje en contacto, adherencia, giro de ruedas en pendientes,
-  recorrido visual, polvo por rueda, aterrizajes, modo F3 y sonido del motor.
-- main.gdc: control de loop con teclado, sombra, derrapes, zoom dependiente del tiempo,
-  fondo parallax, contraste de pedales y HUD, aguja RPM y escala según el vehículo.
-- controles_tactiles.gdc: animación de pulsación y liberación más rápida.
-- terrain.gdc: muestreo de terreno más fino y borde gráfico ajustado.
-Se conservaron las 252 entradas restantes, byte por byte, y se verificaron los
-MD5 de las 256 entradas. Los nueve buffers de tokens se pueden volver a leer.
-La versión y el tamaño del PCK en el HTML y el service worker están actualizados.
+ACTUALIZACION v2 (2026-12-19): PANTALLA COMPLETA EN TELEFONO
+- El juego ahora llena todo el ancho en telefonos horizontales,
+  sin franjas negras a los lados.
+- Pedales, boton de fuego y relojes mas grandes.
+- Se puede anadir a la pantalla de inicio como app: abre en
+  horizontal sin la barra del navegador.
+ARCHIVOS QUE CAMBIARON (solo estos hay que reemplazar en GitHub):
+index.html, index.pck, index.manifest.json, index.offline.html,
+index.service.worker.js, index.144x144.png, index.180x180.png,
+index.512x512.png
+El index.wasm NO cambio, no hace falta volver a subirlo.
 
-LIMITACIONES Y PRUEBAS
-Esta es una versión experimental reconstruida a partir de una exportación,
-no una nueva exportación oficial del editor Godot. La comprobación estructural
-no sustituye pruebas de sintaxis del motor ni pruebas de conducción. Los valores
-físicos son ajustes iniciales y requieren afinación en pista. No se añadieron
-nuevos sprites, nuevos vehículos ni un sistema de nitro. El velocímetro y los
-pedales existentes se mejoraron sin reemplazar sus diseños originales.
-Prueba antes de sustituir tu versión estable: menú, tres vehículos, aceleración,
-freno, rampas, loop con teclado/táctil, aterrizajes, guardado, audio y móviles.
-Conserva ToroLoco_Web_Corregido.zip como versión de respaldo.
-
-V3 - SUSPENSION VISUAL Y CARROCERIAS
-- Tres carrocerias limpiadas y tres vistas de menu recompuestas; dientes de Toro opacos.
-- Brazos antiguos ocultos; amortiguadores, muelles, chasis y brazos dibujados segun la posicion de cada rueda.
-- No se cambian dimensiones de texturas ni parametros de fisica de V2.
-- Parche experimental: integridad del PCK comprobada; requiere prueba de arranque y conduccion.
-Se elevo la carroceria visual 20 unidades y se ajustaron las posiciones de fuego y bandera. No se modificaron las colisiones. Chromium de pruebas impidio la navegacion (ERR_BLOCKED_BY_ADMINISTRATOR). Se verificaron 256 hashes y se pudieron leer los nueve scripts tokenizados; no se verifico la ejecucion del motor.
-
-V4 - RUEDAS ANCLADAS AL CHASIS
-- Ejes locales fijos X=-114/112; recorrido visual Y=38..96; extension en el aire hacia Y=92.
-- Rayos fuera del recorrido no generan fuerzas, y los muelles no atraen el camion hacia el terreno.
-- Conserva la V3 grafica y todos los demas recursos. Pruebas de limites matematicos e integridad correctas. Falta validar conduccion en Godot/navegador.
+ACTUALIZACION 2026-12-19 (camiones PNG + rampas por pais):
+- Solo cambio index.pck. Reemplazalo en el repo (archivo grande, igual que subiste los grandes antes).
+- Camiones generados en PNG limpio sin lineas blancas de mal corte.
+- Rampas tipicas por pais en curva suave, el camion no se hunde al pasar.
+- Carroceria subida: gomas grandes de monster truck visibles, sin tapar la boca.
+- Gravedad profesional tipo Hill Climb Racing: camion pesado, ruedas en el suelo, no flota.
+- Fisica realista tipo Hill Climb Racing: suspension suave, traccion en cuestas, curva de torque, resistencia del aire.
+- Sin freno de mano: si sueltas el gas en una pendiente, el camion rueda para atras por gravedad.
+- Pinata de toro en la meta: tocala 3 veces y explota en confeti con premio.
+- Mejoras 4+5: lineas de viento, marcas de goma, luz y clima por pais (nieve, petalos, arena, hojas). Pedales mas grandes y al medio, boton de fuego segun camion.
+- Quitados los carros oxidados del camino.
+- Carros oxidados quitados, polvo detras de las ruedas, gomas nuevas PNG limpias sin linea blanca.
+- Aviso de girar el telefono en vertical. Polvo mas arriba.
+- Paneles con fondo oscuro, sello EN USO movido, HUD con sombra legible.
+- Al pasar la bandera el juego se detiene: nada se mueve detras de la pinata.
+- Arco de meta, pinata nueva con icono de premio, boton de pausa con reiniciar/menu, sombra del camion, movilidad mas suave tipo HCR.
+- Loop circular por pais, mapas mas largos, volteretas con mas giro, interfaces pro y menu de fallo nuevo.
+- Meta nueva PNG plano 2D, loop mas cerca (38% del nivel), botones del panel de fallo corregidos.
+- Capas reorganizadas: matas/palmeras/arboles detras de la tierra, meta mas pequena y bien puesta. QA nivel completo OK.
+- Suspension mas firme anti-hundimiento, salto mas suave, meta baja al suelo, pinata/gema/moneda PNG nuevos generados.
+- Paneles ya no se mezclan, rueda no se hunde visualmente. QA natural hasta meta OK.
